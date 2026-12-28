@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CycleTrack | Activities</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+    <h2>🚴 CycleTrack</h2>
+    <div>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="activities.html">Activities</a>
+        <a href="routes.html">Routes</a>
+        <a href="reports.html">Reports</a>
+        <a href="profile.html">Profile</a>
+        <button onclick="logout()">Logout</button>
+    </div>
+</nav>
+<main>
+    <h1>Cycling Activities</h1>
+    <div class="panel">
+        <h2 id="activityHeading">Add New Activity</h2>
+        <form id="activityForm">
+            <input type="hidden" id="activityId">
+            <label>Date</label>
+            <input type="date" id="activityDate" required>
+            <label>Distance (km)</label>
+            <input type="number" id="activityDistance" min="0.01" step="0.01" required>
+            <label>Duration (minutes)</label>
+            <input type="number" id="activityDuration" min="1" required>
+            <label>Notes</label>
+            <input id="activityNotes" placeholder="Optional notes">
+            <button type="submit">Save Activity</button>
+            <button type="button" class="secondary" onclick="resetActivity()">Cancel Edit</button>
+        </form>
+        <p id="activityMessage"></p>
+    </div>
+    <div class="panel">
+        <h2>Activity History</h2>
+        <div id="activityList"></div>
+    </div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

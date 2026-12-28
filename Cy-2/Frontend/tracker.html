@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CycleTrack - GPS Tracker</title>
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .gps-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .gps-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .gps-card {
+            background: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 15px;
+        }
+
+        .gps-card h2 {
+            color: #079568;
+        }
+
+        #map {
+            height: 500px;
+            width: 100%;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .gps-buttons button {
+            padding: 14px 22px;
+            margin: 5px;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        #startBtn { background: #07865e; }
+        #pauseBtn, #resumeBtn { background: #e58b16; }
+        #finishBtn { background: #dc3030; }
+
+        #gpsStatus {
+            padding: 12px;
+            background: #eef5f1;
+            border-radius: 8px;
+            margin: 12px 0;
+        }
+
+        @media(max-width: 700px) {
+            .gps-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="gps-container">
+
+    <h1>CycleTrack GPS Live Tracker</h1>
+
+    <div class="gps-stats">
+
+        <div class="gps-card">
+            <h3>Distance</h3>
+            <h2 id="gpsDistance">0.00 km</h2>
+        </div>
+
+        <div class="gps-card">
+            <h3>Duration</h3>
+            <h2 id="gpsDuration">00:00:00</h2>
+        </div>
+
+        <div class="gps-card">
+            <h3>Speed</h3>
+            <h2 id="gpsSpeed">0.00 km/h</h2>
+        </div>
+
+        <div class="gps-card">
+            <h3>Calories</h3>
+            <h2 id="gpsCalories">0</h2>
+        </div>
+
+    </div>
+
+    <h2>GPS Map</h2>
+
+    <div id="map"></div>
+
+    <div id="gpsStatus">
+        Ready to start GPS tracking.
+    </div>
+
+    <p id="gpsAccuracy">GPS accuracy: Not available</p>
+
+    <div class="gps-buttons">
+
+        <button id="startBtn" onclick="startTracking()">
+            Start Ride
+        </button>
+
+        <button id="pauseBtn" onclick="pauseTracking()" disabled>
+            Pause
+        </button>
+
+        <button id="resumeBtn" onclick="resumeTracking()" disabled>
+            Resume
+        </button>
+
+        <button id="finishBtn" onclick="finishTracking()" disabled>
+            Finish Ride
+        </button>
+
+    </div>
+
+    <br>
+    <a href="dashboard.html">Back to Dashboard</a>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="gps.js"></script>
+
+</body>
+</html>

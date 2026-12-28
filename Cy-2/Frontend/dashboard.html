@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CycleTrack | Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+    <h2>🚴 CycleTrack</h2>
+    <div>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="activities.html">Activities</a>
+    <a href="tracker.html">GPS Tracker</a>
+    <a href="routes.html">Routes</a>
+    <a href="reports.html">Reports</a>
+    <a href="profile.html">Profile</a>
+    <button onclick="logout()">Logout</button>
+    </div>
+</nav>
+<main>
+    <h1>My Cycling Dashboard</h1>
+    <p>Welcome to your cycling performance centre.</p>
+    <div class="stats">
+        <div class="stat"><h3>Total Rides</h3><h2 id="rides">0</h2></div>
+        <div class="stat"><h3>Total Distance</h3><h2 id="distance">0 km</h2></div>
+        <div class="stat"><h3>Total Duration</h3><h2 id="duration">0 min</h2></div>
+        <div class="stat"><h3>Calories Burned</h3><h2 id="calories">0</h2></div>
+    </div>
+    <div class="panel">
+        <h2>Start Tracking Your Cycling</h2>
+        <p>Record your rides and monitor your progress.</p>
+        <a class="action" href="activities.html">Manage Activities</a>
+        <a class="action" href="routes.html">Manage Routes</a>
+    </div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
